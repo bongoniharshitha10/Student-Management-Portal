@@ -143,7 +143,20 @@
     <a href="#" class="text-white me-3">LinkedIn</a>
     <a href="#" class="text-white">Twitter</a>
 </footer>
-
+<script>
+    //store data in local storage
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let formData = new FormData(this);
+        let studentData = {};
+        for (let [key, value] of formData.entries()) {
+            studentData[key] = value;
+        }
+        localStorage.setItem('studentData', JSON.stringify(studentData));
+        document.getElementById('successModal').querySelector('.modal-body').textContent = 'Student Registered Successfully.';
+        new bootstrap.Modal(document.getElementById('successModal')).show();
+    });
+</script>
 
 </body>
 </html>
